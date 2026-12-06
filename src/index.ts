@@ -736,6 +736,19 @@ app.options("/mcp/server-card", serverCard);
 app.get("/.well-known/ai-catalog.json", aiCatalog);
 app.options("/.well-known/ai-catalog.json", aiCatalog);
 
+// Glama's ownership claim for this endpoint's listing (glama.ai/mcp/connectors/
+// world.jobo/job-search). Glama re-checks it daily, so it must stay. The token
+// is public by design: it names our Glama account and holds no personal data.
+// It sits under the endpoint because Glama reads `<endpoint>/.well-known/…`;
+// jobo.world's copy is behind Cloudflare's bot challenge, which Glama can't pass.
+app.get(
+  "/mcp/.well-known/glama.json",
+  publicDocument("application/json", {
+    $schema: "https://glama.ai/mcp/schemas/connector.json",
+    claim: "glama_claim_Eyx-3k_6iL9wI7-sdxUHxMA1dLMJUtj_",
+  }),
+);
+
 app.get("/health", (_req, res) => {
   res.json({ status: "ok", server: `${SERVER_NAME}-mcp`, version: SERVER_VERSION });
 });

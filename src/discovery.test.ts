@@ -320,4 +320,14 @@ describe("the MCP endpoint without a token, public discovery on", () => {
       ],
     });
   });
+
+  // Glama reads the claim with no token; it must not hit `authenticate`.
+  it("serves Glama's ownership claim under the endpoint, without a token", async () => {
+    const res = await fetch(`${base}/mcp/.well-known/glama.json`);
+    assert.equal(res.status, 200);
+    assert.ok((res.headers.get("content-type") ?? "").startsWith("application/json"));
+    const body = (await res.json()) as { $schema: string; claim: string };
+    assert.equal(body.$schema, "https://glama.ai/mcp/schemas/connector.json");
+    assert.match(body.claim, /^glama_claim_/);
+  });
 });
