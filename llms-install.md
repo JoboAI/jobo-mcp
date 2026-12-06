@@ -38,8 +38,8 @@ with their Jobo account (or creates one at https://enterprise.jobo.world) and ap
 
 ## Checking it worked
 
-1. The client shows `jobo-job-search` as connected with seven tools: `search`, `fetch`, `search_jobs`,
-   `get_job_details`, `find_companies`, `find_filter_values`, `list_filters`.
+1. The client shows `jobo-job-search` as connected with six tools: `search`, `fetch`, `search_jobs`,
+   `find_companies`, `find_filter_values`, `list_filters`.
 2. Call `list_filters`. It takes no arguments and returns the filter vocabularies.
 
 If the client cannot do OAuth for remote servers, use local mode below instead.
@@ -62,7 +62,7 @@ The same server runs as a child process over stdio and signs in with an API key 
 
 Ask the user for their Jobo API key; they create one at https://enterprise.jobo.world/api-keys. Do not
 invent one, and do not run the server without `--stdio`: that starts the HTTP server, which only accepts
-the OAuth sign-in. The server starts and lists its seven tools without a key, so a missing key shows up as
+the OAuth sign-in. The server starts and lists its six tools without a key, so a missing key shows up as
 an error on the first tool call, not at start-up.
 
 ## Cost

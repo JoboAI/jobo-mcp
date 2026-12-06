@@ -86,7 +86,7 @@ describe("toToolError — statuses unchanged by the 402 work", () => {
   });
 
   it("404 from a job tool explains where job ids come from", () => {
-    for (const tool of ["fetch", "get_job_details"]) {
+    for (const tool of ["fetch"]) {
       const text = toToolError(new UpstreamError(404, JSON.stringify({ error: "Job not found" })), tool).content[0]!.text;
       assert.ok(text.startsWith("No job exists with that id. Job ids come from `search` or `search_jobs`"), text);
     }

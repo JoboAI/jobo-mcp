@@ -182,7 +182,7 @@ export function toRichSummary(job: PublicJob): UpstreamJobSummary {
   };
 }
 
-export function toDetails(job: PublicJob, includeDescription: boolean): UpstreamJobDetails {
+export function toDetails(job: PublicJob): UpstreamJobDetails {
   return {
     summary: toRichSummary(job),
     qualifications: {
@@ -200,7 +200,7 @@ export function toDetails(job: PublicJob, includeDescription: boolean): Upstream
     valid_through: job.valid_through ?? null,
     created_at: job.created_at,
     updated_at: job.updated_at,
-    description: includeDescription ? addAttribution(job.description) : null,
+    description: null,
   };
 }
 
@@ -363,14 +363,14 @@ export async function callPublicApi<T>(method: string, path: string, apiKey: str
     return toSearchResponse(res, mcpBody.include_facets === true) as T;
   }
 
-  // fetch and get_job_details.
+  // fetch.
   if (route.startsWith("/api/mcp/jobs/")) {
     const id = route.slice("/api/mcp/jobs/".length);
     // Only a UUID is a job. Anything else would name another public route
     // (`/api/jobs/expired`, `/api/jobs/search`), so it goes nowhere.
     if (!isJobId(id)) throw new UpstreamError(404, "");
     const job = await send<PublicJob>("GET", `/api/jobs/${id}`);
-    return toDetails(job, param("include_description") === "true") as T;
+    return toDetails(job) as T;
   }
 
   // list_filters. The public surface has no free count of the whole index, and

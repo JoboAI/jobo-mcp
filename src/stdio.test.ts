@@ -134,7 +134,7 @@ describe("local mode over stdio", () => {
     const tools = listed.result?.tools as Array<{ name: string; _meta?: Record<string, unknown> }>;
     assert.deepEqual(
       tools.map((tool) => tool.name).sort(),
-      ["fetch", "find_companies", "find_filter_values", "get_job_details", "list_filters", "search", "search_jobs"],
+      ["fetch", "find_companies", "find_filter_values", "list_filters", "search", "search_jobs"],
     );
     // OAuth is how the hosted server signs people in. Here it is a key.
     for (const tool of tools) {

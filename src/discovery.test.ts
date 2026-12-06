@@ -188,7 +188,7 @@ describe("the MCP endpoint without a token, public discovery on", () => {
     const { result } = await rpcResult(res);
     assert.deepEqual(
       result.tools.map((tool: { name: string }) => tool.name).sort(),
-      ["fetch", "find_companies", "find_filter_values", "get_job_details", "list_filters", "search", "search_jobs"],
+      ["fetch", "find_companies", "find_filter_values", "list_filters", "search", "search_jobs"],
     );
     for (const tool of result.tools) {
       assert.equal(tool.inputSchema.type, "object", tool.name);
@@ -213,7 +213,7 @@ describe("the MCP endpoint without a token, public discovery on", () => {
 
     const list = await legacy({ jsonrpc: "2.0", id: 2, method: "tools/list" });
     assert.equal(list.status, 200);
-    assert.equal((await rpcResult(list)).result.tools.length, 7);
+    assert.equal((await rpcResult(list)).result.tools.length, 6);
   });
 
   it("answers the 2025-era GET with the stateless 405, not a sign-in challenge", async () => {

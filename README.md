@@ -62,12 +62,12 @@ JOBO_API_KEY=jbe_live_… npx jobo-job-search-mcp --stdio
 
 - **Sign-in is the key.** Create one at [enterprise.jobo.world/api-keys](https://enterprise.jobo.world/api-keys).
   There is no OAuth in this mode; the caller is the account that owns the key.
-- **Same tools, same answers.** The seven tools are answered from the public REST API with the key and
+- **Same tools, same answers.** The six tools are answered from the public REST API with the key and
   projected into the shapes the hosted server returns (`src/apikey.ts`). A key therefore meets the same
   limits, billing and logging as in any other integration.
 - **Cost.** `search` and `search_jobs` are billed per job returned, at the API's rate: the plan's included
   jobs first, then the wallet. An empty result costs nothing, and `search` returns at most 10 jobs.
-  `get_job_details`, `fetch`, `find_companies`, `find_filter_values` and `list_filters` are free.
+  `fetch`, `find_companies`, `find_filter_values` and `list_filters` are free.
 - **Without a key** the server still starts and lists its tools, which is what a directory's build check
   needs. A tool call answers with the variable to set.
 - **One difference:** `list_filters` does not say how many jobs are indexed, because the public API has no
@@ -97,7 +97,6 @@ pair a server cannot be used as a ChatGPT Deep Research connector at all.
 | `search_jobs` | Structured search over the full connector filter set — see below. |
 | `find_companies` | Company name or domain prefix → each company's ids, domain, country and live job count. |
 | `find_filter_values` | Values of one open-vocabulary filter (occupations, job categories/subcategories, skills, industries, company categories, sources), with live counts. |
-| `get_job_details` | Full listing for clients not using the Deep Research contract. |
 | `list_filters` | The fixed vocabularies (work models, employment types, levels, company categories, languages, sorts, sources), with live counts. |
 
 `search`/`fetch` deliberately take the minimum arguments the contract allows. Anything with structure
@@ -130,8 +129,9 @@ API key, which this gateway never holds).
 
 `text` is self-contained prose, because Deep Research reads it and never opens the URL. It is built from
 the AI-extracted fields (responsibilities, qualifications, benefits, compensation) in preference to the
-raw employer HTML, which is boilerplate-heavy and frequently longer than it is useful. The raw description
-is available via `get_job_details` with `include_description: true`.
+raw employer HTML, which is boilerplate-heavy and frequently longer than it is useful. Every client reads a
+listing through `fetch`: version 1.5.0 removed `get_job_details`, which returned the same listing and could
+append the raw description.
 
 ## Auth model
 

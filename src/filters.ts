@@ -34,7 +34,7 @@ export {
  * extracted fields replace it), so there is nothing to format.
  */
 export const UNSUPPORTED_CONTRACT_FILTERS: Readonly<Record<string, string>> = {
-  description_format: "MCP search results carry no description; get_job_details returns it as stored.",
+  description_format: "MCP search results carry no description; `fetch` returns the listing as one document.",
 };
 
 /** Facets `find_filter_values` can list — the upstream filter-options facets. */

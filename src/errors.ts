@@ -130,7 +130,7 @@ export function sentence(text: string): string {
 }
 
 /** The tools that read one job by id, where a 404 means the job is gone. */
-const JOB_TOOLS: ReadonlySet<string> = new Set(["fetch", "get_job_details"]);
+const JOB_TOOLS: ReadonlySet<string> = new Set(["fetch"]);
 
 function notFoundMessage(body: UpstreamBody, tool: string | undefined): string {
   if (tool !== undefined && JOB_TOOLS.has(tool)) {

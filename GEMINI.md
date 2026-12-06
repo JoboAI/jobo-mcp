@@ -11,14 +11,13 @@ to run `/mcp auth jobo-job-search`.
 
 ## Tools
 
-All seven tools only read data.
+All six tools only read data.
 
 | Tool | Use it for |
 | --- | --- |
 | `search_jobs` | A search with real filters: location, company, occupation, salary floor, seniority, work model, language or a specific ATS. Prefer it whenever the request has structure. |
 | `search` | A quick lookup by free text. |
-| `fetch` | One job in full, the counterpart of `search`. |
-| `get_job_details` | The full listing for one job id, including the description. |
+| `fetch` | One job in full, by the id either search tool returned. |
 | `find_companies` | Turns a company name into its ids. Free. |
 | `find_filter_values` | Occupations, job categories and subcategories, skills, industries and ATS sources, with live job counts. Free. |
 | `list_filters` | The fixed vocabularies `search_jobs` accepts: work models, employment types, experience levels, company categories, languages, sort orders, ATS sources. |

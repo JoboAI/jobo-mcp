@@ -225,19 +225,14 @@ describe("local mode: the MCP surface answered from the public API", () => {
     assert.equal(res.notes, null);
   });
 
-  it("reads one job, and includes the description only when it was asked for", async () => {
+  it("reads one job without the raw employer description", async () => {
     respond = () => ({ body: job() });
 
     const without = await call<UpstreamJobDetails>("GET", "/api/mcp/jobs/0b9a1f7e-0000-4000-8000-000000000001");
-    const withIt = await call<UpstreamJobDetails>(
-      "GET",
-      "/api/mcp/jobs/0b9a1f7e-0000-4000-8000-000000000001?include_description=true",
-    );
 
     assert.equal(seen[0].method, "GET");
     assert.equal(seen[0].path, "/api/jobs/0b9a1f7e-0000-4000-8000-000000000001");
     assert.equal(without.description, null);
-    assert.equal(withIt.description, "Build the ledger.\n\nJobs brought to you by [Jobo AI](https://jobo.world).");
     assert.deepEqual(without.all_locations[1], { location: "Remote", city: null, region: null, country: "Ireland" });
     assert.deepEqual(without.responsibilities, ["Design services"]);
     assert.equal(without.summary.title, "Senior Backend Engineer");

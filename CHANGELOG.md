@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.5.0
+
+One tool to read a listing instead of two, after Glama's tool-quality review of 1.4.x marked `fetch` and
+`get_job_details` as duplicates.
+
+### Removed
+
+- **`get_job_details`.** It returned the same listing document as `fetch`. Use `fetch` with the same id: it
+  works on ids from both `search` and `search_jobs`. A client or prompt that names `get_job_details` gets an
+  unknown-tool error until it switches. The raw employer description that `include_description: true`
+  appended is no longer offered; the listing document already carries the extracted responsibilities,
+  qualifications, benefits and pay.
+
+### Changed
+
+- **`fetch` describes itself for every client**, not only as the Deep Research counterpart of `search`, and
+  `search_jobs` now points to `fetch` for the full listing. `fetch` still takes only `id`, as the Deep
+  Research contract defines it.
+- The server lists six tools.
+
 ## 1.4.2
 
 Fixes from a code review: job ids, sign-in after a refused token, error text, and what a search costs.
