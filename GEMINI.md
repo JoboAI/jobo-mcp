@@ -5,8 +5,8 @@ index of open jobs collected from employer career sites and 200+ applicant track
 
 ## Signing in
 
-The server uses OAuth. The first tool call opens a browser window where the user signs in with their Jobo
-account; there is no API key to paste. If a call answers that authentication is required, tell the user
+The server uses OAuth. The user signs in with their Jobo account in a browser window when Gemini CLI connects
+to it; there is no API key to paste. If it answers that authentication is required, tell the user
 to run `/mcp auth jobo-job-search`.
 
 ## Tools

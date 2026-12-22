@@ -32,8 +32,8 @@ server needs none of them.
 
 ## Signing in
 
-Do not ask the user for a key or a password. The server lists its tools without a token and answers the
-first tool call with `401`, which starts the client's OAuth flow: a browser window opens, the user signs in
+Do not ask the user for a key or a password. The server answers a client that connects without a
+token with `401`, which starts the client's OAuth flow: a browser window opens, the user signs in
 with their Jobo account (or creates one at https://enterprise.jobo.world) and approves read access.
 
 ## Checking it worked

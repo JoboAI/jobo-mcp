@@ -178,9 +178,13 @@ It is off by default because it moves sign-in from connecting to the first tool 
   convention some servers and SDKs have adopted, not a requirement.
 - A client that starts OAuth from any `401` keeps working — Claude documents this as
   [lazy authentication](https://claude.com/docs/connectors/building/lazy-authentication): it connects,
-  lists tools, and asks for sign-in on the first call. A client that only looks for the `401` while
-  connecting reports "connected" and then fails every call.
+  lists tools, and asks for sign-in on the first call. That holds for a connector set to **Sign in when
+  needed**. Someone who adds the URL by hand gets what Claude detects from the first answer, which is
+  "No sign-in", and has to remove the connector and add it again. A client that only looks for the `401`
+  while connecting reports "connected" and then fails every call.
 - Every tool here needs a token, so nothing becomes usable earlier, only visible earlier.
+
+The hosted server had it on until 2026-12-22 and has it off since.
 
 Turn it on when being readable by scanners matters more than signing in up front, and try the clients you
 care about first. Each tool carries `securitySchemes: [{ type: "oauth2", scopes: ["jobs:read"] }]` in its
