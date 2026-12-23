@@ -116,6 +116,8 @@ expose.
 - `skills`, `industries`, `company_categories`, `job_categories`, `job_subcategories`, `occupation_ids`
 - `exclude_` twins of `companies`, `skills`, `industries`, `company_categories`, `job_categories`,
   `job_subcategories`, `occupation_ids`
+- `company_is_agency` — `false` leaves out jobs posted by recruitment and staffing agencies, `true` returns
+  only theirs
 - `min_salary_usd`, `max_salary_usd`, `posted_after`/`posted_before`, `discovered_after`/`discovered_before`
 - `sort` (`relevance`, `discovered_desc`, `discovered_asc`), `include_facets`, `page`, `page_size`
 

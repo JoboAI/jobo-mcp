@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- **`company_is_agency` on `search_jobs`**: `false` leaves out jobs posted by recruitment and staffing
+  agencies, `true` returns only theirs.
+
 ## 1.5.0
 
 One tool to read a listing instead of two, after Glama's tool-quality review of 1.4.x marked `fetch` and

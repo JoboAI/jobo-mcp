@@ -118,6 +118,12 @@ export const SEARCH_JOBS_INPUT = z.object({
   exclude_company_categories: list(
     `Leave out companies with any of these business models (e.g. agency). Values: ${COMPANY_CATEGORIES.join(", ")}.`,
   ),
+  company_is_agency: z
+    .boolean()
+    .optional()
+    .describe(
+      "false leaves out jobs posted by recruitment and staffing agencies; true returns only theirs. Omit for all jobs. Set false when the user wants direct employers only.",
+    ),
   job_categories: list(
     "Occupation category names, e.g. 'Healthcare', 'Software Development'. Case-insensitive. `find_filter_values` with facet job_categories lists them.",
   ),
@@ -187,6 +193,7 @@ export function toMcpSearchBody(args: SearchJobsArgs): Record<string, unknown> {
     industries_exclude: toList(args.exclude_industries),
     company_categories_include: toList(args.company_categories),
     company_categories_exclude: toList(args.exclude_company_categories),
+    company_is_agency: args.company_is_agency,
     job_categories_include: toList(args.job_categories),
     job_categories_exclude: toList(args.exclude_job_categories),
     job_subcategories_include: toList(args.job_subcategories),

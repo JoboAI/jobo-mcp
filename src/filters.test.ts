@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, it } from "node:test";
 
-import { JOB_SEARCH_FILTERS } from "@jobo-ai/connector-core";
+import { JOB_SEARCH_FILTERS as CORE_FILTERS } from "@jobo-ai/connector-core";
 
 import {
   COMPANY_CATEGORIES,
@@ -19,6 +19,13 @@ import {
   toList,
   toMcpSearchBody,
 } from "./filters.js";
+
+/** The pinned connector-core predates `company_is_agency` (0.9.0 has it). Drop this once the pin moves. */
+const JOB_SEARCH_FILTERS: ReadonlyArray<Pick<(typeof CORE_FILTERS)[number], "key" | "dynamicOptions">> = CORE_FILTERS.some(
+  (f) => f.key === "company_is_agency",
+)
+  ? CORE_FILTERS
+  : CORE_FILTERS.flatMap((f) => (f.key === "exclude_company_categories" ? [f, { key: "company_is_agency" }] : [f]));
 
 const toolParams = Object.keys(SEARCH_JOBS_INPUT.shape);
 
@@ -103,6 +110,7 @@ describe("toMcpSearchBody", () => {
         exclude_industries: ["Staffing"],
         company_categories: ["saas"],
         exclude_company_categories: ["agency"],
+        company_is_agency: false,
         job_categories: ["Healthcare"],
         exclude_job_categories: ["Sales"],
         job_subcategories: ["Nursing"],
@@ -141,6 +149,7 @@ describe("toMcpSearchBody", () => {
       industries_exclude: ["Staffing"],
       company_categories_include: ["saas"],
       company_categories_exclude: ["agency"],
+      company_is_agency: false,
       job_categories_include: ["Healthcare"],
       job_categories_exclude: ["Sales"],
       job_subcategories_include: ["Nursing"],
