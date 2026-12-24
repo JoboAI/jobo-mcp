@@ -99,7 +99,7 @@ const LOCAL_API_KEY = process.env.JOBO_API_KEY?.trim() || undefined;
 const PUBLIC_DISCOVERY = publicDiscoveryEnabled(process.env.MCP_PUBLIC_DISCOVERY);
 
 const SERVER_NAME = "jobo-job-search";
-const SERVER_VERSION = "1.5.0";
+const SERVER_VERSION = "1.6.0";
 
 // Identity shared by `server/discover` and the Server Card, which must not
 // contradict each other. REGISTRY_NAME and the description are the ones in
