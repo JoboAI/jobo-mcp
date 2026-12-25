@@ -10,6 +10,7 @@
   },
   "files": [
     "dist",
+    "icon.png",
     "README.md",
     "LICENSE"
   ],

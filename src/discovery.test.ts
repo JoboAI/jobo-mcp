@@ -206,7 +206,9 @@ describe("the MCP endpoint without a token, public discovery on", () => {
       params: { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "discovery-test", version: "0.0.0" } },
     });
     assert.equal(init.status, 200);
-    assert.equal((await rpcResult(init)).result.serverInfo.name, "jobo-job-search");
+    const { serverInfo } = (await rpcResult(init)).result;
+    assert.equal(serverInfo.name, "jobo-job-search");
+    assert.deepEqual(serverInfo.icons, manifest.icons);
 
     const initialized = await legacy({ jsonrpc: "2.0", method: "notifications/initialized" });
     assert.equal(initialized.status, 202);
@@ -280,6 +282,18 @@ describe("the MCP endpoint without a token, public discovery on", () => {
     assert.equal(preflight.headers.get("access-control-allow-methods"), "GET");
   });
 
+  it("serves the advertised 512px icon without authentication", async () => {
+    assert.deepEqual(manifest.icons, [
+      { src: "https://jobs-mcp.jobo.world/icon.png", mimeType: "image/png", sizes: ["512x512"] },
+    ]);
+    const response = await fetch(`${base}/icon.png`, { redirect: "error" });
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get("content-type"), "image/png");
+    const png = Buffer.from(await response.arrayBuffer());
+    assert.deepEqual(png, readFileSync(new URL("../icon.png", import.meta.url)));
+    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [512, 512]);
+  });
+
   it("keeps the card in step with the registry manifest and with server/discover", async () => {
     const card = await (await fetch(`${base}/mcp/server-card`)).json();
     assert.equal(card.name, manifest.name);
@@ -296,6 +310,7 @@ describe("the MCP endpoint without a token, public discovery on", () => {
     // A card should not contradict the live answer.
     const { result } = await rpcResult(await modern("server/discover"));
     const info = result._meta["io.modelcontextprotocol/serverInfo"];
+    assert.deepEqual(card.icons, info.icons);
     assert.equal(card.version, info.version);
     assert.equal(card.title, info.title);
     assert.equal(card.description, info.description);

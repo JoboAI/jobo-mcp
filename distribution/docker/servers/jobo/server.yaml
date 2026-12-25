@@ -11,7 +11,7 @@ meta:
 about:
   title: Jobo Job Search
   description: Search a live index of millions of open jobs from employer career sites and 200+ ATS platforms (read-only).
-  icon: https://jobo.world/apple-touch-icon.png
+  icon: https://jobs-mcp.jobo.world/icon.png
 remote:
   transport_type: streamable-http
   url: https://jobs-mcp.jobo.world/mcp

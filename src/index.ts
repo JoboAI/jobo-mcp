@@ -19,6 +19,7 @@
  *   JOBO_API_KEY=jbe_live_… npx jobo-job-search-mcp --stdio   # stdio, API key
  */
 
+import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 
 import express from "express";
@@ -111,8 +112,7 @@ const SERVER_DESCRIPTION =
 const SERVER_WEBSITE = "https://jobo.world/mcp";
 const SERVER_REPOSITORY = "https://github.com/JoboAI/jobo-mcp";
 const SERVER_ICONS = [
-  { src: "https://jobo.world/apple-touch-icon.png", mimeType: "image/png", sizes: ["180x180"] },
-  { src: "https://jobo.world/favicon.svg", mimeType: "image/svg+xml", sizes: ["any"] },
+  { src: new URL("icon.png", MCP_ENDPOINT_URL).href, mimeType: "image/png", sizes: ["512x512"] },
 ];
 
 /** 2026-07-28 first, then every 2025-era revision the legacy fallback answers. */
@@ -667,6 +667,12 @@ function buildServer(): McpServer {
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const app = express();
+
+const iconPath = fileURLToPath(new URL("../icon.png", import.meta.url));
+app.get("/icon.png", (_req, res) => {
+  res.set("Access-Control-Allow-Origin", "*").sendFile(iconPath, { maxAge: "1h" });
+});
+
 app.use(express.json({ limit: "1mb" }));
 
 function resourceMetadata(_req: express.Request, res: express.Response): void {
