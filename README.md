@@ -8,6 +8,8 @@ sites and 200+ applicant tracking systems — to LLM clients.
 Full client setup (Claude, ChatGPT, Cursor, Codex CLI) and the tool reference:
 [jobo.world/docs/connectors/mcp](https://jobo.world/docs/connectors/mcp).
 
+Four-minute video: [How to search live jobs in Claude](https://youtu.be/mUMhpMypZp0).
+
 - **Transport:** Streamable HTTP, single `/mcp` endpoint, stateless. Serves MCP spec **2026-07-28**
   natively and every 2025-era client through the built-in legacy fallback (SDK v2
   `createMcpHandler`, one factory for both eras).
