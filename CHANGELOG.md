@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.6.1
+
+No change to the tools.
+
+### Changed
+
+- The README links a video that shows a live job search in Claude.
+- The server has its own icon, served from its own address.
+
 ## 1.6.0
 
 ### Added
